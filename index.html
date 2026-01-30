@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@200;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sora', sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            color: #e8eaf6;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #63b3ed 0%, #9c27b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #90a4ae;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #63b3ed;
+            font-weight: 600;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(99, 179, 237, 0.1) 0%, rgba(156, 39, 176, 0.05) 100%);
+            border: 1px solid rgba(99, 179, 237, 0.3);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease backwards;
+            cursor: pointer;
+        }
+
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 179, 237, 0.6);
+            background: linear-gradient(135deg, rgba(99, 179, 237, 0.15) 0%, rgba(156, 39, 176, 0.1) 100%);
+            box-shadow: 0 15px 40px rgba(99, 179, 237, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #63b3ed;
+        }
+
+        .card p {
+            color: #b0bec5;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.2rem;
+            background: rgba(99, 179, 237, 0.15);
+            border: 1px solid rgba(99, 179, 237, 0.4);
+            color: #63b3ed;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: rgba(99, 179, 237, 0.3);
+            border-color: rgba(99, 179, 237, 0.7);
+            transform: translateX(3px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #63b3ed 0%, #9c27b0 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 179, 237, 0.3);
+        }
+
+        /* Info Section */
+        .info-section {
+            background: rgba(99, 179, 237, 0.08);
+            border: 1px solid rgba(99, 179, 237, 0.25);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #63b3ed;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .info-item {
+            background: rgba(99, 179, 237, 0.1);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #63b3ed;
+        }
+
+        .info-item h4 {
+            color: #63b3ed;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .info-item p {
+            color: #b0bec5;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Features List */
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+            color: #b0bec5;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(99, 179, 237, 0.2);
+            color: #90a4ae;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>Smart Hospital</h1>
+            <p>Hệ Thống Bệnh Viện Thông Minh</p>
+            <p class="subtitle">Lấy Người Bệnh Làm Trung Tâm</p>
+            <p class="subtitle">Made by @BinhMinhAI</p>
+            
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- 1. Landing Page -->
+            <div class="card">
+                <div class="card-icon">🌐</div>
+                <h3>Trung tâm điều hành</h3>
+                <p>Trang chủ chuyên nghiệp giới thiệu hệ thống, tính năng, kiến trúc và hệ sinh thái. Thiết kế hiện đại với animation mượt mà.</p>
+                <div class="card-links">
+                    <a href="smart_hospital_landing.html" class="btn btn-primary">Truy cập</a>
+                </div>
+            </div>
+
+            <!-- 2. Dashboard -->
+            <div class="card">
+                <div class="card-icon">📊</div>
+                <h3>Dashboard Admin</h3>
+                <p>Bảng điều khiển toàn diện để giám sát bệnh nhân, thiết bị, hàng chờ, và Telemedicine. Thống kê thời gian thực.</p>
+                <div class="card-links">
+                    <a href="smart_hospital_dashboard.html" class="btn btn-primary">Truy cập</a>
+                </div>
+            </div>
+
+            <!-- 3. Telemedicine -->
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>Telemedicine AI</h3>
+                <p>Trợ lý tư vấn sức khỏe thông minh 24/7. Chat interface tương tác để sàng lọc triệu chứng mà không cần thiết bị.</p>
+                <div class="card-links">
+                    <a href="smart_hospital_telemedicine.html" class="btn btn-primary">Truy cập</a>
+                </div>
+            </div>
+
+            <!-- 4. System Guide -->
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <h3>System Guide</h3>
+                <p>Tài liệu tổng quan về hệ thống. Hiểu rõ triết lý, hệ sinh thái 6 thành phần, kiến trúc 4 tầng, và quy trình hoạt động.</p>
+                <div class="card-links">
+                    <a href="MEDICORE_SYSTEM_GUIDE.md" class="btn" target="_blank">Đọc Tài Liệu</a>
+                </div>
+            </div>
+
+            <!-- 5. Technical Guide -->
+            <div class="card">
+                <div class="card-icon">🔧</div>
+                <h3>Technical Guide</h3>
+                <p>Tài liệu kỹ thuật chi tiết cho developers. Tech Stack, Database Schema, API Design, AI Engine, Deployment Architecture.</p>
+                <div class="card-links">
+                    <a href="MEDICORE_TECHNICAL_GUIDE.md" class="btn" target="_blank">Xem Chi Tiết</a>
+                </div>
+            </div>
+
+            <!-- 6. README -->
+            <div class="card">
+                <div class="card-icon">📖</div>
+                <h3>README</h3>
+                <p>Hướng dẫn tổng quát về dự án. Cách bắt đầu, điểm nổi bật, KPI, mục đích sử dụng, và roadmap triển khai.</p>
+                <div class="card-links">
+                    <a href="README.md" class="btn" target="_blank">Đọc README</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key Features Section -->
+        <div class="info-section">
+            <h2>✨ Các Điểm Nổi Bật</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>🤖 AI Không Phụ Thuộc Thiết Bị</h4>
+                    <p>Telemedicine Agent chỉ dựa trên cuộc hội thoại. Không cần máy đo huyết áp, ECG, hay máy xét nghiệm đắt tiền.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🎯 Lấy Người Bệnh Làm Trung Tâm</h4>
+                    <p>Mọi tính năng được thiết kế với câu hỏi: "Điều này có cải thiện trải nghiệm bệnh nhân không?"</p>
+                </div>
+                <div class="info-item">
+                    <h4>⚡ Phân Luồng Thông Minh</h4>
+                    <p>AI xác định khoa phù hợp, chọn bác sĩ, và tự động chuyển tuyến. Giảm thời gian chờ 60%.</p>
+                </div>
+                <div class="info-item">
+                    <h4>📊 Giám Sát Thiết Bị 24/7</h4>
+                    <p>IoT monitoring theo dõi tất cả thiết bị y tế. Cảnh báo trước khi hỏng, không downtime.</p>
+                </div>
+                <div class="info-item">
+                    <h4>📈 Dữ Liệu & Phân Tích</h4>
+                    <p>Machine Learning dự báo nhu cầu, phát hiện bệnh sớm. Tối ưu hóa thường xuyên.</p>
+                </div>
+                <div class="info-item">
+                    <h4>🔒 Bảo Mật Tuyệt Đối</h4>
+                    <p>AES-256 encryption, HIPAA compliant, 2FA, audit logs. Bảo vệ dữ liệu bệnh nhân tối đa.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Architecture Section -->
+        <div class="info-section">
+            <h2>🏗️ Kiến Trúc 4 Tầng</h2>
+            <ul class="features-list">
+                <li><strong>Tầng Giao Diện (Presentation):</strong> Web & Mobile App, Dashboard, Telemedicine UI</li>
+                <li><strong>Tầng Ứng Dụng (Application):</strong> Microservices, APIs, Business Logic, AI Engine</li>
+                <li><strong>Tầng Dữ Liệu (Data):</strong> PostgreSQL, MongoDB, Redis, Elasticsearch, BigQuery</li>
+                <li><strong>Tầng Hạ Tầng (Infrastructure):</strong> Kubernetes, Cloud (AWS/Azure), Kafka, Security</li>
+            </ul>
+        </div>
+
+        <!-- Ecosystem Section -->
+        <div class="info-section">
+            <h2>🌐 Hệ Sinh Thái 6 Thành Phần</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>🖥️ Cổng Bệnh Nhân</h4>
+                    <p>Lên lịch hẹn, xem kết quả xét nghiệm, nhận tư vấn, quản lý hồ sơ</p>
+                </div>
+                <div class="info-item">
+                    <h4>⚕️ Hệ Thống Bác Sĩ</h4>
+                    <p>EHR đầy đủ, Telemedicine, hỗ trợ AI, cộng tác giữa các khoa</p>
+                </div>
+                <div class="info-item">
+                    <h4>🏥 Quản Lý Cơ Sở</h4>
+                    <p>Dashboard, nhân viên, tài chính, báo cáo KPI, dự báo nhu cầu</p>
+                </div>
+                <div class="info-item">
+                    <h4>🤖 Telemedicine AI</h4>
+                    <p>Sàng lọc 24/7, không cần thiết bị, gợi ý ưu tiên, kết nối bác sĩ</p>
+                </div>
+                <div class="info-item">
+                    <h4>🔌 IoT & Thiết Bị</h4>
+                    <p>Giám sát thời gian thực, cảnh báo bảo trì, lịch sử hoàn chỉnh</p>
+                </div>
+                <div class="info-item">
+                    <h4>📊 Dữ Liệu & Phân Tích</h4>
+                    <p>Data warehouse, ML models, dự báo, insights, audit logs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="info-section">
+            <h2>📊 Kết Quả & KPI</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>⏱️ Thời Gian Chờ</h4>
+                    <p><strong style="color: #4caf50; font-size: 1.2rem;">18 phút</strong><br>Giảm 60% so với trước</p>
+                </div>
+                <div class="info-item">
+                    <h4>😊 Độ Hài Lòng</h4>
+                    <p><strong style="color: #4caf50; font-size: 1.2rem;">94%</strong><br>Vượt mục tiêu 90%</p>
+                </div>
+                <div class="info-item">
+                    <h4>🔧 Uptime Thiết Bị</h4>
+                    <p><strong style="color: #4caf50; font-size: 1.2rem;">99.8%</strong><br>Hơn SLA 99.5%</p>
+                </div>
+                <div class="info-item">
+                    <h4>💰 Tiết Kiệm Chi Phí</h4>
+                    <p><strong style="color: #4caf50; font-size: 1.2rem;">22%</strong><br>Giảm hoạt động</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tech Stack -->
+        <div class="info-section">
+            <h2>💻 Tech Stack</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h4>Frontend</h4>
+                    <p>React 18, TypeScript, TailwindCSS, Redux</p>
+                </div>
+                <div class="info-item">
+                    <h4>Backend</h4>
+                    <p>FastAPI, Django, Node.js, Go</p>
+                </div>
+                <div class="info-item">
+                    <h4>Database</h4>
+                    <p>PostgreSQL, MongoDB, TimescaleDB, Redis</p>
+                </div>
+                <div class="info-item">
+                    <h4>AI/ML</h4>
+                    <p>TensorFlow, PyTorch, XGBoost, OpenAI GPT</p>
+                </div>
+                <div class="info-item">
+                    <h4>Cloud</h4>
+                    <p>AWS, Kubernetes, Docker</p>
+                </div>
+                <div class="info-item">
+                    <h4>Real-time</h4>
+                    <p>Kafka, WebSocket, Socket.io</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>Smart Hospital</strong></p>
+            <p>Lấy Người Bệnh Làm Trung Tâm ❤️</p>
+            <p>Phiên bản 1.0 | Ngày cập nhật: 29 -01 - 2026</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem;">
+                 support@hoangphucthanh.vn |🌐 smarthospital.ai
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href*="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // Animate cards on scroll
+        const cards = document.querySelectorAll('.card, .info-section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

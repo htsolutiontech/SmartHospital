@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Hospital - Hệ Thống Bệnh Viện Thông Minh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2332 0%, #2d3e5f 100%);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #a0aec0;
+        }
+
+        /* Login Section */
+        .login-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .login-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+
+        .user-roles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .role-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .role-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .role-card.active {
+            border-color: #667eea;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.4) 0%, rgba(118, 75, 162, 0.4) 100%);
+        }
+
+        .role-card .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .role-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .role-card p {
+            color: #cbd5e0;
+            font-size: 0.9em;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 0 auto;
+            display: none;
+        }
+
+        .login-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Features Section */
+        .features-section {
+            display: none;
+        }
+
+        .features-section.active {
+            display: block;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .feature-card .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #cbd5e0;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-details {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .feature-details.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .feature-details ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-details li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e2e8f0;
+        }
+
+        .feature-details li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-details li:before {
+            content: "✓ ";
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .feature-details h4 {
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 4px solid #667eea;
+            border-radius: 5px;
+        }
+
+        .feature-details h4:first-child {
+            margin-top: 0;
+        }
+
+        .feature-details li strong {
+            color: #a0d8f1;
+        }
+
+        .user-info {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info .welcome {
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .user-info .role-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.8);
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 1);
+            transform: translateY(-2px);
+        }
+
+        .feature-toggle {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.9em;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+        }
+
+        .access-denied {
+            text-align: center;
+            color: #fc8181;
+            font-style: italic;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .user-info {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Hospital</h1>
+            <p>Hệ Thống Quản Lý Bệnh Viện Thông Minh</p>
+        </header>
+
+        <!-- Login Section -->
+        <div class="login-section" id="loginSection">
+            <h2>Đăng Nhập Hệ Thống</h2>
+            
+            <div class="user-roles">
+                <div class="role-card" data-role="hospital_admin">
+                    <div class="icon">👔</div>
+                    <h3>Quản Lý Bệnh Viện</h3>
+                    <p>Toàn quyền quản trị hệ thống</p>
+                </div>
+                
+                <div class="role-card" data-role="doctor">
+                    <div class="icon">👨‍⚕️</div>
+                    <h3>Bác Sỹ</h3>
+                    <p>Quản lý điều trị và bệnh nhân</p>
+                </div>
+                
+                <div class="role-card" data-role="nurse">
+                    <div class="icon">👩‍⚕️</div>
+                    <h3>Điều Dưỡng</h3>
+                    <p>Chăm sóc và theo dõi bệnh nhân</p>
+                </div>
+                
+                <div class="role-card" data-role="it_staff">
+                    <div class="icon">💻</div>
+                    <h3>CNTT</h3>
+                    <p>Quản trị hệ thống và kỹ thuật</p>
+                </div>
+            </div>
+
+            <div class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Tên đăng nhập</label>
+                    <input type="text" id="username" placeholder="Nhập tên đăng nhập">
+                </div>
+                <div class="form-group">
+                    <label for="password">Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu">
+                </div>
+                <button class="btn" onclick="login()">Đăng Nhập</button>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features-section" id="featuresSection">
+            <div class="user-info">
+                <div>
+                    <div class="welcome">Xin chào, <span id="userName"></span></div>
+                    <div class="role-badge" id="userRole"></div>
+                </div>
+                <button class="logout-btn" onclick="logout()">Đăng Xuất</button>
+            </div>
+
+            <div class="features-grid">
+                <!-- Feature 1: Giám Sát TBYT Thời Gian Thực -->
+                <div class="feature-card" data-feature="monitoring">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Giám Sát Thiết Bị Y Tế Thời Gian Thực</h3>
+                    <p>Theo dõi trạng thái và báo trí thiết bị y tế 24/7 với cảnh báo tức thời, đảm bảo an toàn và hiệu suất tối ưu.</p>
+                    <button class="feature-toggle" onclick="openDashboard('monitoring')">Xem Dashboard</button>
+                    <button class="feature-toggle" onclick="toggleFeatureDetails('monitoring')" style="margin-left: 10px;">Chi Tiết Kỹ Thuật</button>
+                    <div class="feature-details" id="monitoring-details">
+                        <h4 style="color: #667eea; margin-bottom: 15px;">🔌 Công Nghệ IoT - Thu Nhận Dữ Liệu Thời Gian Thực</h4>
+                        <ul>
+                            <li><strong>Giám sát dòng điện & công suất:</strong> Sensors đo lường điện áp (V), dòng điện (A), công suất (W/kW), hệ số công suất (PF)</li>
+                            <li><strong>Tính toán khấu hao:</strong> Theo IEC 62353, IEC 60601-1 - Đánh giá tuổi thọ thiết bị dựa trên giờ vận hành</li>
+                            <li><strong>Chuẩn kết nối:</strong> MQTT, CoAP, HTTP/HTTPS cho giao tiếp IoT</li>
+                            <li><strong>Cảnh báo thông minh:</strong> Ngưỡng điện áp bất thường, quá tải, nhiệt độ vận hành cao</li>
+                            <li><strong>Dashboard real-time:</strong> Biểu đồ công suất tiêu thụ, hiệu suất hoạt động, dự báo bảo trì</li>
+                        </ul>
+
+                        <h4 style="color: #667eea; margin: 20px 0 15px;">📡 Công Nghệ RFID - Quản Lý & Điều Phối Thiết Bị</h4>
+                        <ul>
+                            <li><strong>Định vị thiết bị:</strong> RFID Active/Passive tags - Theo dõi vị trí chính xác trong toàn bộ viện</li>
+                            <li><strong>Tình trạng sử dụng:</strong> Đang sử dụng, Sẵn sàng, Đang bảo trì, Hỏng hóc</li>
+                            <li><strong>Tối ưu điều phối:</strong> AI phân bổ thiết bị gần nhất cho khoa/phòng yêu cầu</li>
+                            <li><strong>Kiểm kê tự động:</strong> Quét RFID định kỳ, cảnh báo thiết bị thất lạc</li>
+                            <li><strong>Theo dõi di chuyển:</strong> Lịch sử chuyển đổi giữa các khoa/phòng</li>
+                            <li><strong>Chuẩn RFID:</strong> ISO 18000-3, EPC Gen2 cho y tế</li>
+                        </ul>
+
+                        <h4 style="color: #667eea; margin: 20px 0 15px;">📱 Công Nghệ QR Code - Lịch Sử & Bảo Trì</h4>
+                        <ul>
+                            <li><strong>Lịch sử sử dụng:</strong> Quét QR để xem đầy đủ thông tin thiết bị, số lần sử dụng, tổng giờ hoạt động</li>
+                            <li><strong>Quá trình bảo trì:</strong> Lịch bảo dưỡng định kỳ, lịch sử sửa chữa, thay thế linh kiện</li>
+                            <li><strong>Bảo dưỡng chi tiết:</strong> Checklist theo JCI, WHO standards - Ghi nhận kỹ thuật viên, ngày thực hiện, kết quả</li>
+                            <li><strong>Tài liệu kỹ thuật:</strong> Link đến hướng dẫn sử dụng, manual, video training</li>
+                            <li><strong>Chứng nhận & kiểm định:</strong> Giấy chứng nhận đạt chuẩn, kết quả kiểm định định kỳ</li>
+                            <li><strong>Báo cáo sự cố:</strong> Nhân viên quét QR để báo cáo vấn đề ngay lập tức</li>
+                        </ul>
+
+                        <h4 style="color: #48bb78; margin: 20px 0 15px;">🌐 Tiêu Chuẩn Quốc Tế Tuân Thủ</h4>
+                        <ul>
+                            <li><strong>IEC 62353:</strong> An toàn điện trong thiết bị y tế - Kiểm tra định kỳ</li>
+                            <li><strong>IEC 60601-1:</strong> Tiêu chuẩn an toàn cơ bản thiết bị điện y tế</li>
+                            <li><strong>ISO 13485:</strong> Hệ thống quản lý chất lượng thiết bị y tế</li>
+                            <li><strong>ISO 14971:</strong> Quản lý rủi ro thiết bị y tế</li>
+                            <li><strong>JCI Standards:</strong> Quản lý thiết bị y tế theo Joint Commission International</li>
+                            <li><strong>WHO Guidelines:</strong> Hướng dẫn WHO về bảo trì thiết bị y tế</li>
+                            <li><strong>FDA 21 CFR Part 820:</strong> Quy định chất lượng thiết bị y tế (tham khảo)</li>
+                        </ul>
+
+                        <h4 style="color: #48bb78; margin: 20px 0 15px;">🔒 An Toàn & Bảo Mật Dữ Liệu</h4>
+                        <ul>
+                            <li><strong>E2EE (End-to-End Encryption):</strong> Mã hóa AES-256 cho dữ liệu truyền tải từ IoT/RFID về server</li>
+                            <li><strong>TLS 1.3:</strong> Giao thức bảo mật cho kết nối API và web services</li>
+                            <li><strong>Blockchain:</strong> Lưu vết lịch sử bảo trì không thể sửa đổi</li>
+                            <li><strong>RBAC:</strong> Role-Based Access Control - Phân quyền truy cập theo vai trò</li>
+                            <li><strong>Audit Trail:</strong> Ghi nhận đầy đủ ai, khi nào, làm gì với dữ liệu</li>
+                            <li><strong>ISO/IEC 27001:</strong> Quản lý an toàn thông tin</li>
+                            <li><strong>HIPAA Compliance:</strong> Bảo vệ thông tin y tế (tham khảo cho chuẩn quốc tế)</li>
+                        </ul>
+
+                        <h4 style="color: #e53e3e; margin: 20px 0 15px;">🇻🇳 Quy Định Pháp Lý Việt Nam</h4>
+                        <ul>
+                            <li><strong>Thông tư 30/2018/TT-BYT:</strong> Quản lý trang thiết bị y tế trong cơ sở khám chữa bệnh</li>
+                            <li><strong>Thông tư 43/2013/TT-BYT:</strong> Tiêu chuẩn cơ sở vật chất, thiết bị y tế bệnh viện</li>
+                            <li><strong>Nghị định 36/2016/NĐ-CP:</strong> Quản lý thiết bị y tế (sửa đổi bởi 169/2018/NĐ-CP)</li>
+                            <li><strong>Luật An toàn thông tin mạng 2018:</strong> Bảo vệ dữ liệu số trong y tế</li>
+                            <li><strong>Nghị định 13/2023/NĐ-CP:</strong> Bảo vệ dữ liệu cá nhân - tuân thủ nghiêm ngặt</li>
+                            <li><strong>Thông tư 54/2017/TT-BYT:</strong> Quản lý, vận hành hệ thống thông tin bệnh viện</li>
+                            <li><strong>Thông tư 46/2018/TT-BYT:</strong> Hồ sơ bệnh án điện tử</li>
+                            <li><strong>Quyết định 130/QĐ-BYT:</strong> Hướng dẫn quản lý hồ sơ, dữ liệu bệnh viện thông minh</li>
+                        </ul>
+
+                        <h4 style="color: #e53e3e; margin: 20px 0 15px;">✅ Đảm Bảo Tuân Thủ & Chứng Nhận</h4>
+                        <ul>
+                            <li><strong>Chứng nhận CE:</strong> Thiết bị đạt chuẩn châu Âu (nếu nhập khẩu)</li>
+                            <li><strong>Số đăng ký lưu hành:</strong> Theo Cục Quản lý Dược & TBYT Việt Nam</li>
+                            <li><strong>Kiểm định định kỳ:</strong> 6 tháng/1 năm theo quy định - Ghi nhận trong hệ thống</li>
+                            <li><strong>Báo cáo Bộ Y Tế:</strong> Định kỳ báo cáo tình hình quản lý thiết bị</li>
+                            <li><strong>Sự cố nghiêm trọng:</strong> Báo cáo ngay theo Thông tư 30/2018/TT-BYT</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 2: Phân Luồng Y Tế Thông Minh -->
+                <div class="feature-card" data-feature="ai_triage">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Phân Luồng Y Tế Thông Minh</h3>
+                    <p>Tối ưu hóa quy trình chuyển tuyến giữa bệnh viện cấp trên và cấp dưới, giảm thời gian chờ đợi cho bệnh nhân.</p>
+                    <button class="feature-toggle" onclick="openDashboard('ai_triage')">Xem Dashboard</button>
+                    <button class="feature-toggle" onclick="toggleFeatureDetails('ai_triage')" style="margin-left: 10px;">Chi Tiết Kỹ Thuật</button>
+                    <div class="feature-details" id="ai_triage-details">
+                        <ul>
+                            <li>AI phân tích mức độ nghiêm trọng của bệnh nhân</li>
+                            <li>Đề xuất tuyến điều trị phù hợp (cấp 1, 2, 3)</li>
+                            <li>Tự động điều phối giữa các bệnh viện</li>
+                            <li>Giảm tải cho bệnh viện tuyến trên</li>
+                            <li>Tối ưu thời gian chờ khám và điều trị</li>
+                            <li>Lịch sử chuyển tuyến và theo dõi bệnh án</li>
+                            <li>Thống kê hiệu quả phân luồng theo khu vực</li>
+                            <li>Tích hợp hồ sơ bệnh án điện tử liên viện</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 3: Telemedicine Agent AI -->
+                <div class="feature-card" data-feature="telemedicine">
+                    <div class="feature-icon">💬</div>
+                    <h3>Telemedicine Agent AI</h3>
+                    <p>Trợ lý tư vấn sức khỏe thông minh hoạt động độc lập, không cần thiết bị y tế đắt tiền, khả dụng 24/7.</p>
+                    <button class="feature-toggle" onclick="openDashboard('telemedicine')">Xem Dashboard</button>
+                    <button class="feature-toggle" onclick="toggleFeatureDetails('telemedicine')" style="margin-left: 10px;">Chi Tiết Kỹ Thuật</button>
+                    <div class="feature-details" id="telemedicine-details">
+                        <ul>
+                            <li>Tư vấn sức khỏe ban đầu qua AI chatbot</li>
+                            <li>Đánh giá triệu chứng và đề xuất hướng điều trị</li>
+                            <li>Kết nối trực tiếp với bác sỹ khi cần thiết</li>
+                            <li>Hỗ trợ đa ngôn ngữ (Tiếng Việt, English)</li>
+                            <li>Lưu trữ lịch sử tư vấn và khuyến nghị</li>
+                            <li>Nhắc nhở uống thuốc và tái khám</li>
+                            <li>Video call với bác sỹ trực tuyến</li>
+                            <li>Chia sẻ hình ảnh và kết quả xét nghiệm</li>
+                            <li>Đặt lịch khám tự động</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 4: Quản Lý Hồ Sơ Bệnh Án -->
+                <div class="feature-card" data-feature="medical_records">
+                    <div class="feature-icon">🪪</div>
+                    <h3>Quản Lý Hồ Sơ Bệnh Án Điện Tử</h3>
+                    <p>Hệ thống quản lý hồ sơ bệnh án số hóa, bảo mật cao, truy xuất nhanh chóng.</p>
+                    <button class="feature-toggle" onclick="toggleFeatureDetails('medical_records')">Xem Chi Tiết</button>
+                    <div class="feature-details" id="medical_records-details">
+                        <ul>
+                            <li>Lưu trữ hồ sơ bệnh án điện tử an toàn</li>
+                            <li>Truy xuất nhanh chóng theo mã bệnh nhân</li>
+                            <li>Tích hợp kết quả xét nghiệm, hình ảnh y học</li>
+                            <li>Chia sẻ hồ sơ giữa các bác sỹ và chuyên khoa</li>
+                            <li>Mã hóa dữ liệu theo chuẩn HIPAA</li>
+                            <li>Sao lưu tự động định kỳ</li>
+                            <li>Quản lý quyền truy cập phân cấp</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 5: Phân Tích & Báo Cáo -->
+                <div class="feature-card" data-feature="analytics">
+                    <div class="feature-icon">📈</div>
+                    <h3>Phân Tích & Báo Cáo Thông Minh</h3>
+                    <p>Dashboard phân tích dữ liệu y tế, xu hướng bệnh tật, hiệu quả điều trị.</p>
+                    <button class="feature-toggle" onclick="toggleFeatureDetails('analytics')">Xem Chi Tiết</button>
+                    <div class="feature-details" id="analytics-details">
+                        <ul>
+                            <li>Dashboard trực quan với biểu đồ real-time</li>
+                            <li>Phân tích xu hướng bệnh tật theo khu vực</li>
+                            <li>Báo cáo hiệu quả điều trị và tỷ lệ thành công</li>
+                            <li>Thống kê sử dụng thiết bị y tế</li>
+                            <li>Dự báo nhu cầu giường bệnh và nhân lực</li>
+                            <li>Xuất báo cáo theo định kỳ (ngày/tuần/tháng)</li>
+                            <li>AI phát hiện pattern bất thường</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Feature 6: Quản Lý Nhân Sự Y Tế -->
+                <div class="feature-card" data-feature="staff_management">
+                    <div class="feature-icon">👥</div>
+                    <h3>Quản Lý Nhân Sự Y Tế</h3>
+                    <p>Quản lý lịch làm việc, phân ca, đào tạo và đánh giá nhân viên y tế.</p>
+                    <button class="feature-toggle" onclick="toggleFeatureDetails('staff_management')">Xem Chi Tiết</button>
+                    <div class="feature-details" id="staff_management-details">
+                        <ul>
+                            <li>Quản lý lịch làm việc và phân ca tự động</li>
+                            <li>Theo dõi giờ làm việc và tăng ca</li>
+                            <li>Quản lý chứng chỉ hành nghề và đào tạo</li>
+                            <li>Đánh giá hiệu suất làm việc</li>
+                            <li>Thông báo lịch làm việc qua app</li>
+                            <li>Quản lý nghỉ phép và thay thế</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User permissions configuration
+        const userPermissions = {
+            hospital_admin: {
+                name: "Quản Lý Bệnh Viện",
+                features: ['monitoring', 'ai_triage', 'telemedicine', 'medical_records', 'analytics', 'staff_management']
+            },
+            doctor: {
+                name: "Bác Sỹ",
+                features: ['monitoring', 'ai_triage', 'telemedicine', 'medical_records', 'analytics']
+            },
+            nurse: {
+                name: "Điều Dưỡng",
+                features: ['monitoring', 'telemedicine', 'medical_records']
+            },
+            it_staff: {
+                name: "CNTT",
+                features: ['monitoring', 'analytics', 'staff_management']
+            }
+        };
+
+        // Demo credentials
+        const demoUsers = {
+            'admin': { password: 'admin123', role: 'hospital_admin' },
+            'doctor': { password: 'doctor123', role: 'doctor' },
+            'nurse': { password: 'nurse123', role: 'nurse' },
+            'it': { password: 'it123', role: 'it_staff' }
+        };
+
+        let currentUser = null;
+
+        // Role selection
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.addEventListener('click', function() {
+                document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+                currentUser = { role: this.dataset.role };
+            });
+        });
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !password) {
+                alert('Vui lòng nhập đầy đủ thông tin!');
+                return;
+            }
+
+            // Demo authentication
+            const user = demoUsers[username];
+            if (user && user.password === password) {
+                currentUser = {
+                    username: username,
+                    role: user.role,
+                    permissions: userPermissions[user.role]
+                };
+
+                // Show features section
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('featuresSection').classList.add('active');
+                
+                // Update user info
+                document.getElementById('userName').textContent = username;
+                document.getElementById('userRole').textContent = currentUser.permissions.name;
+
+                // Apply permissions
+                applyPermissions();
+            } else {
+                alert('Tên đăng nhập hoặc mật khẩu không đúng!\n\nDemo accounts:\n- admin/admin123 (Quản lý BV)\n- doctor/doctor123 (Bác sỹ)\n- nurse/nurse123 (Điều dưỡng)\n- it/it123 (CNTT)');
+            }
+        }
+
+        // Apply permissions based on user role
+        function applyPermissions() {
+            const allowedFeatures = currentUser.permissions.features;
+            
+            document.querySelectorAll('.feature-card').forEach(card => {
+                const feature = card.dataset.feature;
+                const toggleBtn = card.querySelector('.feature-toggle');
+                
+                if (!allowedFeatures.includes(feature)) {
+                    toggleBtn.style.display = 'none';
+                    const accessDenied = document.createElement('p');
+                    accessDenied.className = 'access-denied';
+                    accessDenied.textContent = '⚠️ Bạn không có quyền truy cập tính năng này';
+                    card.appendChild(accessDenied);
+                }
+            });
+        }
+
+        // Toggle feature details
+        function toggleFeatureDetails(featureId) {
+            const details = document.getElementById(featureId + '-details');
+            const allDetails = document.querySelectorAll('.feature-details');
+            
+            // Close other details
+            allDetails.forEach(detail => {
+                if (detail.id !== featureId + '-details') {
+                    detail.classList.remove('active');
+                }
+            });
+            
+            // Toggle current detail
+            details.classList.toggle('active');
+        }
+
+        // Open dashboard in new window
+        function openDashboard(featureId) {
+            let dashboardUrl = '';
+            
+            switch(featureId) {
+                case 'monitoring':
+                    dashboardUrl = 'dashboard_iot_monitoring.html';
+                    break;
+                case 'ai_triage':
+                    dashboardUrl = 'dashboard_ai_routing.html';
+                    break;
+                case 'telemedicine':
+                    dashboardUrl = 'dashboard_telemedicine.html';
+                    break;
+                default:
+                    alert('Dashboard đang được phát triển!');
+                    return;
+            }
+            
+            // Open in new window
+            window.open(dashboardUrl, '_blank', 'width=1600,height=900');
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('featuresSection').classList.remove('active');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+            document.querySelectorAll('.role-card').forEach(c => c.classList.remove('active'));
+            document.getElementById('loginForm').classList.remove('active');
+            
+            // Remove access denied messages
+            document.querySelectorAll('.access-denied').forEach(msg => msg.remove());
+            // Show all toggle buttons again
+            document.querySelectorAll('.feature-toggle').forEach(btn => btn.style.display = 'inline-block');
+            // Hide all details
+            document.querySelectorAll('.feature-details').forEach(detail => detail.classList.remove('active'));
+        }
+
+        // Enter key support for login
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+</body>
+</html>
